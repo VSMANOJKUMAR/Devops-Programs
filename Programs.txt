@@ -1,0 +1,95 @@
+class AreaOfSquare {
+    public static void main(String[] args) {
+        int side = 5;
+        int area = side * side;
+
+        System.out.println("Area of Square = " + area);
+    }
+}
+
+
+class SimpleInterest {
+    public static void main(String[] args) {
+        int p = 1000, r = 5, t = 2;
+        int si = (p * r * t) / 100;
+
+        System.out.println("Simple Interest = " + si);
+    }
+}
+
+class PrimeCheck {
+    public static void main(String[] args) {
+        int n = 7;
+        boolean prime = true;
+
+        if (n <= 1) prime = false;
+
+        for (int i = 2; i <= n / 2; i++) {
+            if (n % i == 0) {
+                prime = false;
+                break;
+            }
+        }
+
+        if (prime)
+            System.out.println("Prime Number");
+        else
+            System.out.println("Not a Prime Number");
+    }
+}
+
+class AlternatePrimes {
+    public static void main(String[] args) {
+        int count = 0;
+
+        for (int n = 2; n <= 50; n++) {
+            boolean prime = true;
+
+            for (int i = 2; i <= n / 2; i++) {
+                if (n % i == 0) {
+                    prime = false;
+                    break;
+                }
+            }
+
+            if (prime) {
+                count++;
+                if (count % 2 != 0)
+                    System.out.print(n + " ");
+            }
+        }
+    }
+}
+
+class StringLength {
+    public static void main(String[] args) {
+        String str = "Hello World";
+        System.out.println("Length = " + str.length());
+    }
+}
+
+
+class BankService {
+    int balance = 1000;   // initial balance
+
+    void deposit(int amount) {
+        balance = balance + amount;
+    }
+
+    void withdraw(int amount) {
+        balance = balance - amount;
+    }
+
+    void showBalance() {
+        System.out.println("Balance: " + balance);
+    }
+
+    public static void main(String[] args) {
+        BankService b = new BankService();
+
+        b.showBalance();     // before
+        b.deposit(600);      // add money
+        b.withdraw(200);     // take money
+        b.showBalance();     // after
+    }
+}
